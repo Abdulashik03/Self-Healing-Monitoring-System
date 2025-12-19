@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Self-Healing Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; }
+        table { width: 80%; margin: 30px auto; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+        th { background: #333; color: white; }
+        .alert { color: red; font-weight: bold; }
+        .ok { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Self-Healing Monitoring Dashboard</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Server</th>
+        <th>CPU (%)</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for r in rows %}
+    <tr>
+        <td>{{ r[0] }}</td>
+        <td>{{ r[1] }}</td>
+        <td>{{ r[2] }}</td>
+        <td class="{{ 'alert' if r[3]=='ALERT' else 'ok' }}">{{ r[3] }}</td>
+        <td>{{ r[4] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
